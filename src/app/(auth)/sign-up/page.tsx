@@ -24,6 +24,7 @@ import axios, { AxiosError } from 'axios';
 import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { signUpSchema } from '@/schemas/signUpSchema';
+import { signIn } from 'next-auth/react';
 
 export default function SignUpForm() {
   const [username, setUsername] = useState('');
@@ -178,8 +179,19 @@ export default function SignUpForm() {
                 'Sign Up'
               )}
             </Button>
+             <Button className='w-full'
+                      type="button"
+                      onClick={() => signIn('github', {
+                        callbackUrl: '/dashboard',
+                      })}
+                    >
+                      Continue with GitHub
+                    </Button>
           </form>
         </Form>
+        
+
+
         <div className="text-center mt-4">
           <p>
             Already a member?{' '}

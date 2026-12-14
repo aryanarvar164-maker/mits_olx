@@ -1,6 +1,7 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
+import GithubProvider from "next-auth/providers/github"
 import dbConnect from '@/lib/dbconnection';
 import UserModel from '@/model/User';
 
@@ -51,6 +52,11 @@ export const authOptions: NextAuthOptions = {
         }
       },
     }),
+      GithubProvider({
+      clientId: process.env.GITHUB_ID!,
+      clientSecret: process.env.GITHUB_SECRET!,
+    }),
+  
   ],
   callbacks: {
     async jwt({ token, user }) {

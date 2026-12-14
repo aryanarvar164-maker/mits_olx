@@ -93,6 +93,14 @@ export default function SignInForm() {
               )}
             />
             <Button className='w-full' type="submit">Sign In</Button>
+             <Button className='w-full'
+          type="button"
+          onClick={() => signIn('github', {
+            callbackUrl: '/dashboard',
+          })}
+        >
+          Continue with GitHub
+        </Button>
           </form>
         </Form>
         <div className="text-center mt-4">
@@ -102,6 +110,7 @@ export default function SignInForm() {
               Sign up
             </Link>
           </p>
+       
         </div>
       </div>
     </div>
